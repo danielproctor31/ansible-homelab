@@ -1,0 +1,26 @@
+
+- name: Configure systemd-resolved
+  hosts: ubuntu_servers
+  become: true
+  tasks:
+    - name: Create systemd-resolved drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/resolved.conf.d
+        state: directory
+        mode: '0755'
+    
+    - name: Disable DNSStubListener via drop-in config
+      ansible.builtin.copy:
+        dest: /etc/systemd/resolved.conf.d/no-stub.conf
+        content: |
+          [Resolve]
+          DNSStubListener=no
+        mode: '0644'
+      notify: Restart systemd-resolved
+    
+    - name: Fix /etc/resolv.conf symbolic link
+      ansible.builtin.file:
+        src: /run/systemd/resolve/resolv.conf
+        dest: /etc/resolv.conf
+        state: link
+            force: true
