@@ -24,6 +24,11 @@
     port: '443'
     proto: tcp
 
+- name: Allow DNS
+  ufw:
+    rule: allow
+    port: '53'
+
 - name: Allow configured ports
   ufw:
     rule: allow
