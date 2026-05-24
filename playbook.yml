@@ -81,6 +81,10 @@
       - name: Configure ufw
         include_tasks: tasks/ufw.yml
         tags: ['security', 'firewall']
+
+      - name: Configure systemd-resolved
+        include_tasks: tasks/systemd-resolved.yml
+        tags: ['system', 'network']
   
       - name: Autoremove packages
         apt:
